@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SmartCal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="smartcal.css"/>
+</head>
+<body>
+
+<!-- LOGIN — shown first by default -->
+<div id="loginPage" class="auth-page">
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <span>🗓️</span>
+      <div>
+        <div class="logo-name">SmartCal</div>
+        <div class="logo-sub">Task &amp; Productivity Manager</div>
+      </div>
+    </div>
+    <div class="auth-card">
+      <h2>Welcome back!</h2>
+      <p class="auth-sub">Log in to your account to continue.</p>
+      <div class="msg-box ok" id="loginSuccess"></div>
+      <div class="msg-box err" id="loginError"></div>
+      <div class="field">
+        <label>Username</label>
+        <input id="liUsername" type="text" placeholder="Your username" autocomplete="off"/>
+        <span class="ferr" id="liUsernameErr">Username is required</span>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input id="liPassword" type="password" placeholder="Your password"/>
+          <button class="pw-btn" onclick="togglePw('liPassword',this)" type="button">Show</button>
+        </div>
+        <span class="ferr" id="liPasswordErr">Password is required</span>
+      </div>
+      <a class="forgot-link" onclick="showAuth('forgot')">Forgot password?</a>
+      <button class="auth-btn" id="loginSubmitBtn" onclick="doLogin()">Log In</button>
+      <p class="switch-link">No account? <a onclick="showAuth('signup')">Create account</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- SIGN UP -->
+<div id="signupPage" class="auth-page">
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <span>🗓️</span>
+      <div>
+        <div class="logo-name">SmartCal</div>
+        <div class="logo-sub">Task &amp; Productivity Manager</div>
+      </div>
+    </div>
+    <div class="auth-card">
+      <a class="back-link" onclick="showAuth('login')">&#8592; Back to login</a>
+      <h2>Create your account</h2>
+      <p class="auth-sub">Start organizing tasks and boosting productivity.</p>
+      <div class="msg-box err" id="signupError"></div>
+      <div class="field">
+        <label>Username</label>
+        <input id="suUsername" type="text" placeholder="e.g. johndoe" autocomplete="off"/>
+        <span class="ferr" id="suUsernameErr">Letters, numbers, _ only — must be unique</span>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input id="suEmail" type="email" placeholder="e.g. john@email.com"/>
+        <span class="ferr" id="suEmailErr">Enter a valid email</span>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input id="suPassword" type="password" placeholder="At least 8 characters" oninput="checkStrength()"/>
+          <button class="pw-btn" onclick="togglePw('suPassword',this)" type="button">Show</button>
+        </div>
+        <div class="strength-bar"><div id="strengthFill"></div></div>
+        <span class="strength-hint" id="strengthHint"></span>
+        <span class="ferr" id="suPasswordErr">Min 8 characters</span>
+      </div>
+      <div class="field">
+        <label>Confirm Password</label>
+        <div class="pw-wrap">
+          <input id="suConfirm" type="password" placeholder="Re-enter password"/>
+          <button class="pw-btn" onclick="togglePw('suConfirm',this)" type="button">Show</button>
+        </div>
+        <span class="ferr" id="suConfirmErr">Passwords do not match</span>
+      </div>
+      <button class="auth-btn" onclick="doSignup()">Create Account</button>
+      <p class="switch-link">Already have an account? <a onclick="showAuth('login')">Log in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD -->
+<div id="forgotPage" class="auth-page">
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <span>🗓️</span>
+      <div>
+        <div class="logo-name">SmartCal</div>
+        <div class="logo-sub">Task &amp; Productivity Manager</div>
+      </div>
+    </div>
+    <div class="auth-card">
+      <a class="back-link" onclick="showAuth('login')">&#8592; Back to login</a>
+      <h2>Reset Password</h2>
+      <p class="auth-sub">Enter your username and set a new password.</p>
+      <div class="msg-box err" id="forgotError"></div>
+      <div class="msg-box ok" id="forgotSuccess"></div>
+      <div id="fpStep1">
+        <div class="field">
+          <label>Username</label>
+          <input id="fpUsername" type="text" placeholder="Your username"/>
+          <span class="ferr" id="fpUsernameErr">Username required</span>
+        </div>
+        <button class="auth-btn" onclick="doForgotStep1()">Continue</button>
+      </div>
+      <div id="fpStep2" style="display:none">
+        <div class="field">
+          <label>New Password</label>
+          <div class="pw-wrap">
+            <input id="fpNewPw" type="password" placeholder="Min 8 characters"/>
+            <button class="pw-btn" onclick="togglePw('fpNewPw',this)" type="button">Show</button>
+          </div>
+          <span class="ferr" id="fpNewPwErr">Min 8 characters</span>
+        </div>
+        <div class="field">
+          <label>Confirm New Password</label>
+          <div class="pw-wrap">
+            <input id="fpConfirm" type="password" placeholder="Re-enter new password"/>
+            <button class="pw-btn" onclick="togglePw('fpConfirm',this)" type="button">Show</button>
+          </div>
+          <span class="ferr" id="fpConfirmErr">Passwords do not match</span>
+        </div>
+        <button class="auth-btn" onclick="doForgotStep2()">Reset Password</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="appPage" style="display:none">
+  <div id="alertBar" class="alert-bar" style="display:none">
+    <span id="alertText"></span>
+    <button onclick="this.parentElement.style.display='none'">x</button>
+  </div>
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span>🗓️</span>
+        <div>
+          <div class="app-title">SmartCal</div>
+          <div class="app-sub">Productivity</div>
+        </div>
+      </div>
+      <div class="user-info">
+        <div class="avatar" id="avatarInitial">?</div>
+        <div>
+          <div class="user-name" id="sideUser">User</div>
+          <div class="user-status">Active</div>
+        </div>
+      </div>
+      <div class="score-mini">
+        <div class="score-mini-label">Productivity Score</div>
+        <div class="score-mini-val" id="scoreMiniVal">0</div>
+        <div class="score-mini-track"><div class="score-mini-fill" id="scoreMiniBar"></div></div>
+      </div>
+      <nav>
+        <button class="nav-btn active" onclick="showTab('dashboard',this)">📊 Dashboard</button>
+        <button class="nav-btn" onclick="showTab('tasks',this)">✏️ Add Task</button>
+        <button class="nav-btn" onclick="showTab('calendar',this)">📅 Calendar</button>
+        <button class="nav-btn" onclick="showTab('analytics',this)">📈 Analytics</button>
+        <button class="nav-btn" onclick="showTab('completed',this)">✔️ Completed</button>
+        <button class="nav-btn" onclick="showTab('history',this)">🕐 History</button>
+        <button class="nav-btn danger" onclick="doLogout()">↩ Logout</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="dark-btn" id="darkBtn" onclick="toggleDark()">🌙 Dark Mode</button>
+        <div class="version">SmartCal v3.1</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- DASHBOARD -->
+      <section id="tabDashboard" class="tab active">
+        <div class="topbar">
+          <div>
+            <h1 id="greetMsg">Hello!</h1>
+            <p id="todayDate"></p>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn-secondary" onclick="exportData()">⬇ Export</button>
+            <button class="btn-primary" onclick="showTab('tasks',null)">+ Add Task</button>
+          </div>
+        </div>
+
+        <div id="dueTodayBanner" class="banner" style="display:none"></div>
+
+        <div class="overview-card">
+          <div class="section-label">📊 Daily Overview</div>
+          <div class="overview-grid" id="overviewGrid"></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat"><span class="stat-label">Total</span><span class="stat-val c1" id="sTotal">0</span></div>
+          <div class="stat"><span class="stat-label">Pending</span><span class="stat-val c2" id="sPend">0</span></div>
+          <div class="stat"><span class="stat-label">Done</span><span class="stat-val c3" id="sDone">0</span></div>
+          <div class="stat"><span class="stat-label">Overdue</span><span class="stat-val c4" id="sOver">0</span></div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filters">
+            <select id="filterPri" onchange="render()"><option value="">All Priorities</option><option>Urgent</option><option>High</option><option>Medium</option><option>Low</option></select>
+            <select id="filterCat" onchange="render()"><option value="">All Categories</option><option>Academic</option><option>Personal</option><option>Finance</option><option>Health</option><option>Business</option><option>Content</option><option>Marketing</option></select>
+            <select id="filterStatus" onchange="render()"><option value="">All Status</option><option value="pending">Pending</option><option value="overdue">Overdue</option></select>
+            <select id="filterTag" onchange="render()"><option value="">All Tags</option><option value="work">Work</option><option value="study">Study</option><option value="personal">Personal</option><option value="urgent">Urgent</option><option value="idea">Idea</option></select>
+          </div>
+          <input class="search" id="searchInput" type="text" placeholder="Search tasks..." oninput="render()"/>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">All Tasks</div>
+            <div id="taskList"><div class="empty">No tasks yet. Click <strong>+ Add Task</strong> to begin!</div></div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <div class="card-head">Priority Breakdown</div>
+              <div class="bar-chart" id="barChart"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">Status Overview</div>
+              <canvas id="donut" width="120" height="120" style="display:block;margin:10px auto"></canvas>
+              <div class="legend">
+                <div class="leg-row"><span class="dot" style="background:#7c3aed"></span>Pending<span class="leg-count" id="lPend">0</span></div>
+                <div class="leg-row"><span class="dot" style="background:#059669"></span>Completed<span class="leg-count" id="lDone">0</span></div>
+                <div class="leg-row"><span class="dot" style="background:#dc2626"></span>Overdue<span class="leg-count" id="lOver">0</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADD/EDIT TASK -->
+      <section id="tabTasks" class="tab">
+        <div class="topbar">
+          <h1 id="formTitle">Add New Task</h1>
+        </div>
+        <div class="form-card">
+          <input type="hidden" id="editId"/>
+          <div class="form-grid">
+            <div class="field"><label>Task Name</label><input id="tName" type="text" placeholder="e.g. Submit project report"/></div>
+            <div class="field"><label>Category</label><select id="tCat"><option>Academic</option><option>Personal</option><option>Finance</option><option>Health</option><option>Business</option><option>Content</option><option>Marketing</option></select></div>
+            <div class="field"><label>Deadline</label><input id="tDate" type="date"/></div>
+            <div class="field"><label>Priority</label><select id="tPri"><option value="Urgent">Urgent</option><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option></select></div>
+            <div class="field"><label>Start Time (optional)</label><input id="tStartTime" type="time"/></div>
+            <div class="field"><label>End Time (optional)</label><input id="tEndTime" type="time"/></div>
+            <div class="field"><label>Tag (optional)</label><select id="tTag"><option value="">No tag</option><option value="work">Work</option><option value="study">Study</option><option value="personal">Personal</option><option value="urgent">Urgent</option><option value="idea">Idea</option></select></div>
+            <div class="field"><label>Recurring</label><select id="tRecurring"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
+          </div>
+          <div class="field"><label>Notes (optional)</label><textarea id="tNotes" rows="3" placeholder="Any additional details..."></textarea></div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="saveTask()">Save Task</button>
+            <button class="btn-secondary" onclick="cancelForm()">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR -->
+      <section id="tabCalendar" class="tab">
+        <div class="topbar">
+          <div>
+            <h1>Calendar</h1>
+            <p id="calMonthLabel"></p>
+          </div>
+          <div class="topbar-actions">
+            <div class="view-toggle">
+              <button class="vt active" onclick="setCalView('month',this)">Month</button>
+              <button class="vt" onclick="setCalView('day',this)">Day</button>
+            </div>
+            <button class="btn-secondary" onclick="changeMonth(-1)">&#8592;</button>
+            <button class="btn-secondary" onclick="changeMonth(1)">&#8594;</button>
+          </div>
+        </div>
+        <div id="calMonthView">
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span class="cl bu">Urgent</span>
+            <span class="cl bh">High</span>
+            <span class="cl bm">Medium</span>
+            <span class="cl bl">Low</span>
+          </div>
+        </div>
+        <div id="calDayView" style="display:none">
+          <div class="field" style="margin-bottom:16px">
+            <label>Select Day</label>
+            <input id="dayViewDate" type="date" onchange="buildDayView()"/>
+          </div>
+          <div id="timeBlockContainer"></div>
+        </div>
+      </section>
+
+      <!-- ANALYTICS -->
+      <section id="tabAnalytics" class="tab">
+        <div class="topbar"><h1>Analytics</h1></div>
+        <div class="score-card">
+          <div>
+            <div class="score-label">Productivity Score</div>
+            <div class="score-num" id="prodScoreNum">0</div>
+            <div class="score-grade" id="prodScoreGrade">-</div>
+            <div class="score-track"><div class="score-fill" id="prodScoreBar"></div></div>
+          </div>
+          <div class="score-breakdown" id="prodScoreBreakdown"></div>
+        </div>
+        <div class="analytics-grid">
+          <div class="card"><div class="card-head">Category Completion</div><div id="catCompChart"><div class="empty">No data yet</div></div></div>
+          <div class="card"><div class="card-head">Tasks by Priority</div><div class="bar-chart" id="analyticsBarChart"></div></div>
+          <div class="card"><div class="card-head">Weekly Activity (Completed)</div><div class="bar-chart" id="weeklyChart"></div></div>
+          <div class="card"><div class="card-head">Completion Streak</div><div id="streakDisplay"></div></div>
+        </div>
+      </section>
+
+      <!-- COMPLETED -->
+      <section id="tabCompleted" class="tab">
+        <div class="topbar">
+          <div><h1>Completed Tasks</h1><p id="doneSubtitle">0 tasks finished</p></div>
+          <button class="btn-danger" onclick="clearDone()">Clear All</button>
+        </div>
+        <div id="doneList"><div class="empty">No completed tasks yet.</div></div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="tabHistory" class="tab">
+        <div class="topbar">
+          <div><h1>Activity History</h1><p>All recent actions</p></div>
+          <button class="btn-danger" onclick="clearHistory()">Clear History</button>
+        </div>
+        <div id="historyList"><div class="empty">No activity yet.</div></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- TASK MODAL -->
+<div id="modalOverlay" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalBtn()">x</button>
+    <span class="badge" id="modalBadge"></span>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-meta" id="modalMeta"></div>
+    <div class="modal-countdown" id="modalCountdown"></div>
+    <div class="modal-detail" id="modalTimeBlock"></div>
+    <div class="modal-detail" id="modalTag"></div>
+    <div class="modal-notes" id="modalNotes"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="modalToggleBtn" onclick="modalToggle()">Mark Complete</button>
+      <button class="btn-secondary" onclick="modalEdit()">Edit</button>
+      <button class="btn-danger" onclick="modalDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="smartcal.js"></script>
+</body>
+</html>
